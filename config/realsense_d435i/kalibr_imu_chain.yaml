@@ -1,0 +1,40 @@
+%YAML:1.0
+
+imu0:
+  T_i_b:
+    - [1.0, 0.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0, 0.0]
+    - [0.0, 0.0, 1.0, 0.0]
+    - [0.0, 0.0, 0.0, 1.0]
+  # D435I uses a Bosch BMI055 IMU
+  # These are typical inflated values (white noise x2, random walk x10)
+  # that work well as a starting point without running Allan Variance.
+  # For best accuracy, run Kalibr IMU calibration on your specific unit.
+  accelerometer_noise_density: 0.02    # m/s^2/sqrt(Hz)
+  accelerometer_random_walk:   0.002   # m/s^3/sqrt(Hz)
+  gyroscope_noise_density:     0.0003  # rad/s/sqrt(Hz)
+  gyroscope_random_walk:       0.00003 # rad/s^2/sqrt(Hz)
+  rostopic: /camera/d435i/imu
+  time_offset: 0.0
+  update_rate: 300  # D435I BMI055 typical: 200 Hz gyro (can be set to 400)
+  model: "kalibr"
+  Tw:
+    - [ 1.0, 0.0, 0.0 ]
+    - [ 0.0, 1.0, 0.0 ]
+    - [ 0.0, 0.0, 1.0 ]
+  R_IMUtoGYRO:
+    - [ 1.0, 0.0, 0.0 ]
+    - [ 0.0, 1.0, 0.0 ]
+    - [ 0.0, 0.0, 1.0 ]
+  Ta:
+    - [ 1.0, 0.0, 0.0 ]
+    - [ 0.0, 1.0, 0.0 ]
+    - [ 0.0, 0.0, 1.0 ]
+  R_IMUtoACC:
+    - [ 1.0, 0.0, 0.0 ]
+    - [ 0.0, 1.0, 0.0 ]
+    - [ 0.0, 0.0, 1.0 ]
+  Tg:
+    - [ 0.0, 0.0, 0.0 ]
+    - [ 0.0, 0.0, 0.0 ]
+    - [ 0.0, 0.0, 0.0 ]

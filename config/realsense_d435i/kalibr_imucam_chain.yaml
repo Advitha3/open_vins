@@ -1,0 +1,34 @@
+%YAML:1.0
+
+# D435I Color camera calibration
+# --------------------------------
+# These are APPROXIMATE values for Intel RealSense D435I at 640x480.
+# The online calibration in OpenVINS (calib_cam_intrinsics: true) will refine
+# these values during operation.
+#
+# For BEST RESULTS: run camera calibration with a checkerboard using ROS2
+# camera_calibration package or Kalibr, and paste your unit's values here.
+#
+# Typical D435I color camera at 640x480 (from Intel factory calibration):
+#   fx ~ 605, fy ~ 605, cx ~ 320, cy ~ 240
+#
+# Camera–IMU extrinsics (T_cam_imu):
+#   Approximate transform from IMU (BMI055) to color camera frame.
+#   The IMU is located ~14mm to the left of the color camera on the D435I.
+#   Rotation is approximately identity (IMU axes aligned with camera axes).
+#   Online extrinsics calibration (calib_cam_extrinsics: true) refines this.
+
+cam0:
+  T_cam_imu:
+    - [ 0.0, -1.0,  0.0,  0.0]
+    - [ 0.0,  0.0, -1.0,  0.05]
+    - [ 1.0,  0.0,  0.0, -0.2]
+    - [ 0.0,  0.0,  0.0,  1.0]
+  cam_overlaps: []
+  camera_model: pinhole
+  distortion_coeffs: [0.0, 0.0, 0.0, 0.0]
+  distortion_model: radtan
+  intrinsics: [605.0, 605.0, 320.0, 240.0]
+  resolution: [640, 480]
+  rostopic: /camera/d435i/color/image_raw
+  timeshift_cam_imu: 0.0
